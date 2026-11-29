@@ -23,3 +23,9 @@ export const recordBall = (code, inputs) => post(profilePath(code) + "/trials", 
 export const lockPreset = code => post(profilePath(code) + "/lock", {});
 export const handPreset = (code, coach) => post(profilePath(code) + "/handover", {coach});
 export const retirePreset = code => post(profilePath(code) + "/retire", {});
+
+export const loadSlots = day => api("/planner/slots" + (day ? "?date=" + encodeURIComponent(day) : ""));
+export const loadOrder = code => api("/planner/orders/" + encodeURIComponent(code));
+export const submitPlan = inputs => post("/planner/orders", inputs);
+export const redispatch = (day, period) =>
+  post("/planner/dispatch?date=" + encodeURIComponent(day) + "&period=" + encodeURIComponent(period), {});

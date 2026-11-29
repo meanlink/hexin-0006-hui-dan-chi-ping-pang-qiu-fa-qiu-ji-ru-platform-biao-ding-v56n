@@ -12,7 +12,8 @@ export async function zonesPage(root) {
       <aside class="court-side"><h2>训练落点</h2>
       ${list.map(item => `<button class="zone-control" data-zone="${esc(item.code)}" type="button" aria-pressed="${item.code===zone?.code}">
         <strong>${esc(item.label)}</strong><span>${item.x_min}–${item.x_max} / ${item.y_min}–${item.y_max} cm</span></button>`).join("")}
-      ${zone ? '<a class="court-link" href="#dial">为选中目标区标定 →</a>' : '<p>目标区建档后可开始标定。</p>'}</aside></div>
+      ${zone ? '<a class="court-link" href="#dial">为选中目标区标定 →</a>' : '<p>目标区建档后可开始标定。</p>'}
+      <a class="court-link" href="#planner">前往练球排课，选日期、课时与练球顺序 →</a></aside></div>
     </div>`;
     root.querySelectorAll("[data-zone]").forEach(button => {
       button.onclick = () => {

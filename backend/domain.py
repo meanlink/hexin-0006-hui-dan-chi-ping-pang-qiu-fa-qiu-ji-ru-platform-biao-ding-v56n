@@ -1,9 +1,10 @@
 from typing import Annotated
+from datetime import date
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Query
 
-from bounce import workshop
-from bounce.forms import Handover, Landing, Suggestion
+from bounce import scheduling, workshop
+from bounce.forms import Handover, Landing, PlanOrder, Suggestion
 from bounce.seed import seed
 from bounce.storage import code_with, fetch_zone, profile_detail
 from infra.auth import access
@@ -82,3 +83,31 @@ def hand(code: str, form: Handover, _user: Operator):
 def retire(code: str, _user: Supervisor):
     with tx() as db:
         return workshop.retire(db, code)
+
+
+@router.get('/planner/slots')
+def planner_board(_user: Reader, on: Annotated[date | None, Query(alias='date')] = None):
+    with tx() as db:
+        return {'slots': scheduling.slot_board(db, on)}
+
+
+@router.get('/planner/orders/{code}')
+def planner_order(code: str, _user: Reader):
+    with tx() as db:
+        order = db.one('SELECT * FROM practice_orders WHERE code=%s', (code,))
+        if order is None:
+            raise HTTPException(404, '练习单不存在。')
+        return scheduling.order_payload(db, order)
+
+
+@router.post('/planner/orders', status_code=201)
+def plan_order(form: PlanOrder, user: Operator):
+    with tx() as db:
+        return scheduling.submit_order(db, form, user['email'])
+
+
+@router.post('/planner/dispatch')
+def redispatch(on: Annotated[date, Query(alias='date')],
+               period: Annotated[str, Query(min_length=1, max_length=10)], _user: Operator):
+    with tx() as db:
+        return scheduling.dispatch_slot(db, on, period)

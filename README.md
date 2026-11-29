@@ -43,7 +43,21 @@ docker compose exec -T backend python -m scripts.seed_demo
 | FastAPI、会话与角色鉴权、请求审计 | `backend/domain.py`、`backend/infra/` |
 | 目标区、扫档落点与标定预设 | `backend/migrations/10_bounce.sql` |
 | 回归、机位限位、复测规则与交接事务 | `backend/bounce/` |
+| 练习单、课时占机与按报名顺序排课 | `backend/bounce/planner.py`、`backend/bounce/scheduling.py`、`backend/migrations/20_planner.sql` |
 | Redis worker、演示种子入口 | `backend/worker.py`、`backend/scripts/seed_demo.py` |
-| Nginx、原生 HTML/CSS/JS 球台图与四页 | `frontend/` |
+| Nginx、原生 HTML/CSS/JS 球台图与五页 | `frontend/` |
+
+## 练球排课规则
+
+球馆只有一台发球机。练球排课页选择日期、课时、机位、出球方式和练球顺序后提交练习单，系统按以下规则排课：
+
+- 同一课时（日期 + 课时）只有一张练习单能占机；占机单的每个落点从已锁定/已交接预设中挑同机位、同出球方式的安全档。
+- 多张单同时提交也严格按报名先后（同课时内自增 `seq`）处理；后一张即便先配齐，也要等前一张。
+- 前一张有落点打不到（无对应安全档）时，练习单标记为「有区打不到」并按区名上报、跳过占机，后面的单继续排。
+- 别的课时互不影响，配齐即可占机。
+- 整堂课的挪机次数等于练球顺序中相邻落点的切换次数（连续重复落点不重复挪机），随单保存并在课时板展示。
+- 排课中断恢复后仍照原报名顺序；对同一课时重试排课是幂等的，已有占机单不会被重复占机或抢占，步骤表先清后插避免残留。
+
+接口：`GET /planner/slots?date=` 看课时占机板，`POST /planner/orders` 提交练习单并立即排课，`GET /planner/orders/{code}` 查单，`POST /planner/dispatch?date=&period=` 按报名顺序重新排课。
 
 枚举定义在 `backend/bounce/constants.py`、SQL 约束及 `frontend/counter.js`，角色枚举见 `backend/infra/roles.py`、`frontend/session.js`。Docker 栈含前端、API、worker、MySQL 与 Redis，后端和 worker 共用命名产物卷。许可为 MIT，见 `LICENSE`。

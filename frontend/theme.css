@@ -79,9 +79,41 @@
 .coach-ticket form { display: grid; align-items: end; grid-template-columns: minmax(0,1fr) auto; gap: .65rem; }
 .repeats { display: flex; flex-wrap: wrap; gap: .45rem .85rem; padding-left: 1.2rem; list-style: decimal; }
 .repeats li { margin-right: .75rem; }
+.planner-layout { display: grid; grid-template-columns: minmax(0,.92fr) minmax(0,1.4fr); gap: 1rem; align-items: start; }
+.plan-form { display: grid; gap: .7rem; }
+.plan-form button { justify-self: start; }
+.zone-order { border: 1px dashed var(--line); padding: .7rem; margin: 0; min-width: 0; }
+.zone-order legend { padding: 0 .35rem; color: var(--muted); font-size: .85rem; }
+.zone-pickers { display: grid; gap: .4rem; }
+.zone-pick { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; gap: .1rem .5rem; align-items: center; }
+.zone-pick input { grid-row: 1 / 3; width: auto; }
+.zone-pick small { color: var(--muted); font-size: .74rem; }
+.zone-sequence { list-style: none; margin: .35rem 0 .55rem; padding: .45rem; display: grid; gap: .3rem; background: var(--paper); min-height: 2.4rem; }
+.zone-sequence li { display: flex; align-items: center; gap: .5rem; font-size: .86rem; }
+.zone-sequence small { color: var(--muted); }
+.step-no { display: inline-grid; place-items: center; min-width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--accent); color: var(--button-text); font-size: .74rem; }
+.slot-list { display: grid; gap: .8rem; }
+.slot-card { border: 1px solid var(--line); padding: .8rem; background: var(--paper); min-width: 0; }
+.slot-card > header { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; }
+.slot-card h3 { margin: 0; }
+.slot-orders { display: grid; gap: .6rem; margin-top: .55rem; }
+.plan-ticket { background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--line); padding: .65rem .75rem; min-width: 0; }
+.plan-ticket.s-scheduled { border-left-color: oklch(45% .12 140); }
+.plan-ticket.s-blocked { border-left-color: var(--error); }
+.plan-ticket.s-queued { border-left-color: var(--muted); }
+.plan-ticket header { display: flex; justify-content: space-between; gap: .6rem; align-items: start; }
+.plan-ticket h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.plan-ticket header span, .plan-ticket small { color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
+.move-note { font-size: .85rem; margin: .45rem 0; }
+.plan-steps { list-style: none; margin: .35rem 0 0; padding: 0; display: grid; gap: .35rem; }
+.plan-steps li { display: flex; gap: .55rem; align-items: center; }
+.plan-steps .step-no { min-width: 1.3rem; height: 1.3rem; font-size: .68rem; }
+.blocked-note { color: var(--error); font-weight: 600; font-size: .86rem; margin: .35rem 0; }
+.blocked-list { margin: .3rem 0 0; padding-left: 1.1rem; font-weight: 400; }
+.blocked-list li { margin: .15rem 0; }
 @media(max-width: 767px) {
   .page { width: calc(100% - 1.5rem); }
-  .court-layout, .dial-layout, .coach-layout { grid-template-columns: minmax(0,1fr); }
+  .court-layout, .dial-layout, .coach-layout, .planner-layout { grid-template-columns: minmax(0,1fr); }
   .bounce-heading { align-items: start; }
   .bounce-heading > span { max-width: 7rem; }
 }
